@@ -404,20 +404,49 @@ button:focus-visible {
 #how{
   scroll-margin-top: 80px;
 }
-#
+
 /* ==========================================================
    PART 3: NAVIGATION PATTERNS
    ========================================================== */
 
 /* P1: Breadcrumbs */
-
+.breadcrumbs ol{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+.breadcrumbs li + li::before {
+  content:"\203A";   /* the › character */
+}
 
 /* P2: Dropdown menu, CSS (the JavaScript is in js/nav.js) */
-
-
+.submenu.open{
+  display: block;
+}
+@media (min-width: 900px) {
+  .has-sub{
+  position: relative;
+  }
+  .submenu{
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 20;
+    min-width: 180px;
+  }
+}
 /* P4: Footer navigation */
-
-
+.footer-nav{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+@media (min-width: 600px) {
+  .footer-nav{
+    justify-content: space-between;
+  }
+}
 /* ==========================================================
    STRETCH (only after everything above is done and pushed)
    ========================================================== */
